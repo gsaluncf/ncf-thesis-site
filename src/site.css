@@ -142,6 +142,16 @@ html[data-thesis-view="interior"] header .thesis-hero-feature {
   margin-top: -0.35rem;
 }
 
+.thesis-reference-note ul {
+  margin: 0.5rem 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.thesis-reference-note li + li {
+  margin-top: 0.35rem;
+}
+
 .thesis-progress-status[data-state="save-error"],
 .thesis-progress-status[data-state="load-error"] {
   border-left-color: #b42318;

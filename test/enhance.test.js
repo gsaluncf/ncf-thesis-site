@@ -156,4 +156,26 @@ describe("enhanceDashboard", () => {
     expect(main.textContent).not.toContain("Sponsor signs abstract");
     expect(main.textContent).not.toContain("must sign your abstract");
   });
+
+  it("applies the November 2026 baccalaureate assessment updates", () => {
+    document.body.innerHTML = `
+      <div id="root">
+        <nav><button aria-current="page">Bacc Defense</button></nav>
+        <main>
+          <section id="bacc-deadlines"><button>Key Deadlines</button><div class="rounded-b-xl"><p>Complete and print your <a>Baccalaureate Student Audit</a> (<a>filling instructions</a>) before the exam — your committee needs it during deliberation.</p></div></section>
+          <section id="bacc-fac-deadlines"><button>Deadlines</button><div class="rounded-b-xl"><p>SAPA due May 15th.</p></div></section>
+        </main>
+      </div>`;
+
+    enhanceDashboard(document);
+    enhanceDashboard(document);
+
+    const student = document.querySelector("#bacc-deadlines");
+    const faculty = document.querySelector("#bacc-fac-deadlines");
+    expect(student.querySelectorAll("[data-thesis-assessment-update]")).toHaveLength(1);
+    expect(faculty.querySelectorAll("[data-thesis-assessment-update]")).toHaveLength(1);
+    expect(student.textContent).toContain("share it with every committee member before your bacc meeting");
+    expect(student.textContent).not.toContain("print");
+    expect(faculty.textContent).toContain("overall academic performance");
+  });
 });

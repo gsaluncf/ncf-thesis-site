@@ -188,6 +188,75 @@ const contentReplacements = new Map([
   ],
 ]);
 
+// November 4, 2026 Baccalaureate Assessment update (Office of Institutional
+// Research & Assessment): students now complete the BSA and share it with the
+// committee before the meeting instead of printing it for the exam.
+const assessmentUpdateReplacements = new Map([
+  ["Complete and print your ", "Complete your "],
+  [
+    ") before the exam — your committee needs it during deliberation.",
+    ") and share it with every committee member before your bacc meeting.",
+  ],
+  [
+    "Complete it and print it before the exam — your committee reviews it during the private portion to confirm you've met your AOC and general-education requirements.",
+    "Complete the updated form and share it with every committee member before your bacc meeting. The committee uses it to confirm you've met your AOC and general-education requirements.",
+  ],
+  [
+    "Completed and printed by the student. Review during the private portion to confirm AOC and general-education requirements are met.",
+    "Completed by the student and shared with every committee member before the meeting. Review it to confirm AOC and general-education requirements are met.",
+  ],
+  [
+    "Completed Baccalaureate Student Audit form, a copy of your thesis,",
+    "A copy of your thesis (your Baccalaureate Student Audit should already be shared with your committee),",
+  ],
+  [
+    "The general form and discipline-specific forms are available on the Baccalaureate Forms page.",
+    "Use the updated form (effective November 4, 2026). The general form and discipline-specific forms are available on the Baccalaureate Forms page.",
+  ],
+]);
+for (const [source, replacement] of assessmentUpdateReplacements) {
+  contentReplacements.set(source, replacement);
+}
+
+const baccFormsUrl =
+  "https://intranet.ncf.edu/institutional-research-assessment/baccalaureate-forms/";
+
+const assessmentUpdateNotes = [
+  {
+    section: "bacc-deadlines",
+    attribute: "data-thesis-assessment-update",
+    html: `<strong>Updated graduate assessments (effective November 4, 2026).</strong>
+      <ul>
+        <li><strong>Baccalaureate Student Audit (BSA):</strong> complete it before your bacc meeting and share it with every committee member before the meeting. The form now asks about intercollegiate athletics (sports, teams, roles, terms, honors) and includes the Center for Career Engagement and Opportunity's First Destination Survey about your plans after graduation.</li>
+        <li><strong>Baccalaureate Student Survey (BSS):</strong> watch your ncf.edu email for your unique link. Services questions now use five-point scales (Never to Always, Very Dissatisfied to Very Satisfied).</li>
+      </ul>
+      <a href="${baccFormsUrl}" target="_blank" rel="noopener noreferrer">Open the Bacc Forms page</a> (NCF Portal, Intranet, Institutional Research & Assessment). Questions: <a href="mailto:ira@ncf.edu">ira@ncf.edu</a>.`,
+  },
+  {
+    section: "bacc-fac-deadlines",
+    attribute: "data-thesis-assessment-update",
+    html: `<strong>Updated graduate assessments (effective November 4, 2026).</strong>
+      <ul>
+        <li><strong>SAPA:</strong> use the updated form. Item 13 now reads "I am satisfied with this student's overall academic performance," replacing the former intellectual-potential item, and aligns with the BSS overall academic experience question.</li>
+        <li><strong>BSA:</strong> guide students to the new form and encourage them to complete the post-graduation (First Destination Survey) section. Students must share the completed BSA with the committee before the meeting.</li>
+        <li><strong>BSS:</strong> students receive it by ncf.edu email. Its competency items now align with the SAPA, and services questions use new five-point scales.</li>
+      </ul>
+      <a href="${baccFormsUrl}" target="_blank" rel="noopener noreferrer">Open the Bacc Forms page</a>. Questions: <a href="mailto:ira@ncf.edu">ira@ncf.edu</a>.`,
+  },
+];
+
+function addAssessmentUpdates(scope) {
+  for (const note of assessmentUpdateNotes) {
+    const body = scope.querySelector(`section#${note.section} > div.rounded-b-xl`);
+    if (!body || body.querySelector(`[${note.attribute}]`)) continue;
+    const aside = scope.createElement("aside");
+    aside.setAttribute(note.attribute, "true");
+    aside.className = "thesis-reference-note";
+    aside.innerHTML = note.html;
+    body.prepend(aside);
+  }
+}
+
 const emojiPattern =
   /\p{Extended_Pictographic}(?:[\uFE0E\uFE0F]|\u200D\p{Extended_Pictographic})*/gu;
 
@@ -436,6 +505,7 @@ function refineSections(scope) {
     `Schedules change by term. <a href="https://ncf.mywconline.com/" target="_blank" rel="noopener noreferrer">Check the official appointment schedule</a> for current availability. Contact details reviewed September 4, 2026.`,
   );
   addSubmissionNote(scope);
+  addAssessmentUpdates(scope);
   addProgressStatus(scope);
 }
 
