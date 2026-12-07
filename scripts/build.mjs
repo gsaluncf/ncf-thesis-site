@@ -20,9 +20,16 @@ await mkdir(vendorOutputRoot, { recursive: true });
 for (const path of copiedRoots) {
   await cp(join(projectRoot, path), join(outputRoot, path), { recursive: true });
 }
+// Handouts Manu added after the pinned v3 snapshot live outside the imported
+// roots so a re-import cannot drop them.
+await cp(join(projectRoot, "src", "handouts"), join(outputRoot, "handouts"), { recursive: true });
 await cp(join(projectRoot, "vite.svg"), join(outputRoot, "vite.svg"));
 await cp(join(projectRoot, "src", "site.css"), join(enhancementRoot, "site.css"));
 await cp(join(projectRoot, "src", "enhance.js"), join(enhancementRoot, "enhance.js"));
+await cp(
+  join(projectRoot, "src", "manu-additions.js"),
+  join(enhancementRoot, "manu-additions.js"),
+);
 await cp(join(projectRoot, "src", "api-client.js"), join(enhancementRoot, "api-client.js"));
 await cp(
   join(projectRoot, "src", "progress-client.js"),

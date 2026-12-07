@@ -1,5 +1,6 @@
 import "./rooty-assistant.js";
 import { emojiToLucide } from "./icon-map.js";
+import { applyManuAdditions } from "./manu-additions.js";
 import { getProgressStatus, subscribeProgressStatus } from "./progress-client.js";
 
 const knownLinkRepairs = new Map([
@@ -566,6 +567,7 @@ export function enhanceDashboard(scope = document) {
   mountAssistant(scope);
   addHeroFeature(scope);
   repairLinks(scope);
+  applyManuAdditions(scope);
   replaceMissingVideos(scope);
   replaceEmojiAndDashes(scope);
   replaceStructuredCopy(scope);
