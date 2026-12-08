@@ -91,6 +91,13 @@ describe("enhanceDashboard", () => {
     );
   });
 
+  it("points the Baccalaureate Announcement Form at the NCF portal", () => {
+    document.body.innerHTML = `<main><a href="https://dynamicforms.ngwebsolutions.com/Submit/Page?form=1ac86499-91f3-4833-b622-98b9a309eaba&section=251753&page=237802&token=B6IUnPd0W_6tBraj-JrJGmG5Z-gjsGRMWQfjnUjkF5I">Baccalaureate Announcement Form</a></main>`;
+    enhanceDashboard(document);
+
+    expect(document.querySelector("main a").href).toBe("https://intranet.ncf.edu/");
+  });
+
   it("uses local campus artwork and marks white-on-blue SVG icons", () => {
     dashboardFixture();
 
